@@ -33,7 +33,7 @@ public class PlayerController : MonoBehaviour
         float z = Input.GetAxis("Vertical");
 
         Vector3 move = transform.right * x + transform.forward * z;
-        cc.Move(move * speed * Time.deltaTime);
+        
 
         if ( Input.GetButtonDown("Jump") && groundedPlayer )
         {
@@ -41,6 +41,6 @@ public class PlayerController : MonoBehaviour
         }
         
         velocity.y += gravity * Time.deltaTime;
-        cc.Move(velocity * Time.deltaTime);
+        cc.Move((move*speed + velocity) * Time.deltaTime);
     }
 }
